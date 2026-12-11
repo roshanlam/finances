@@ -82,6 +82,27 @@ class FixturesTest(unittest.TestCase):
                 for t in r["txns"]:
                     self.assertTrue(t.description.strip(), "a row with no description")
 
+    def test_a_spaced_sign_stays_with_the_amount(self):
+        """Capital One prints "- $640.00". The minus belongs to the amount.
+
+        It was left on the description ("CAPITAL ONE ONLINE PYMT -") while the
+        amount was already -640.00.
+        """
+        path = os.path.join(FIXTURES, "capital-one.txt")
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        r = layout.check(text, path)
+        amounts = {t.description: t.amount for t in r["txns"]}
+        self.assertEqual(amounts["CAPITAL ONE ONLINE PYMT"], -640.00)
+        self.assertNotIn("CAPITAL ONE ONLINE PYMT -", amounts)
+        self.assertEqual(amounts["SQ *CORNER BAKERY Portland OR"], 9.75)
+        # The same word before a charge ("+ $9.75") is the amount's sign too.
+        self.assertIn("SQ *CORNER BAKERY", text)
+        plus = text.replace("$9.75", "+ $9.75", 1)
+        baked = {t.description: t.amount for t in layout.parse_layout(plus, path)[0]}
+        self.assertEqual(baked["SQ *CORNER BAKERY Portland OR"], 9.75)
+        self.assertFalse(any(d.endswith(" +") or d == "+" for d in baked))
+
     def test_fixtures_are_named_after_their_bank(self):
         slugs = {b["name"]: b["slug"] for b in banks.load()}
         for path in LAYOUTS:

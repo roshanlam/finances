@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+- A Capital One payment printed as `- $640.00` no longer keeps the minus in
+  the description. The row reads `CAPITAL ONE ONLINE PYMT` and the amount
+  stays `-640.00`.
+
 ### Added
 - An iOS app in `ios/`, written in Swift and SwiftUI: scan the code under the
   dashboard's phone button and see the Overview, transactions, subscriptions
