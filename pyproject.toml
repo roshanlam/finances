@@ -1,6 +1,6 @@
 [project]
 name = "finances"
-version = "0.6.0"
+version = "0.7.0"
 description = "Personal finance and reconciliation from your own files: bank statement exports, Stripe payouts and ledgers. Every number is checked against its source, with evidence you can re-run. Ask questions with Claude, OpenAI or a local model. No bank login, no Plaid, runs on your machine."
 license = "MIT"
 license-files = ["LICENSE"]

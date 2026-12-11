@@ -7,6 +7,8 @@
   the description. The row reads `CAPITAL ONE ONLINE PYMT` and the amount
   stays `-640.00`.
 
+## [0.7.0] - 2026-12-11
+
 ### Added
 - An iOS app in `ios/`, written in Swift and SwiftUI: scan the code under the
   dashboard's phone button and see the Overview, transactions, subscriptions
@@ -21,8 +23,18 @@
   changes, emergency fund, card payoff, fee shock).
 - The Overview opens on one figure, what is left over each month, with net
   worth, the latest month and the verified count under it.
+- The parser reads checking accounts from banks it has no file for: more
+  summary labels (Deposits/Credits, Withdrawals/Debits, Money in/out, checks,
+  service fees), two-word column headings, and a sign taken from how the
+  running balance moved. A re-read is kept only if it matches the statement's
+  printed totals.
 
 ### Changed
+- A file that does not go in says why, and what to do next: not a statement, a
+  scan, a locked PDF, or a layout that is not read yet (which points at
+  `finances report-bank`). `finances parse` says the same per file.
+- `finances report-bank` gives a clear error for an empty layout, a scan or a
+  locked PDF.
 - A new look for the dashboard, after
   [fix-your-finances](https://github.com/51bodila/fix-your-finances): a rounded
   frame on a misty page, white cards with soft shadows, one emerald accent, an

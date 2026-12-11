@@ -21,10 +21,10 @@
 class Finances < Formula
   desc "Local-first personal finance from your own bank statements, checked against their totals"
   homepage "https://github.com/roshanlam/finances"
-  url "https://files.pythonhosted.org/packages/09/65/11d07c1f68fb34a9ea2bd11fd3dd0b4a66a051c934f91c34fd5d0afec083/finances-0.6.0-py3-none-any.whl",
+  url "https://files.pythonhosted.org/packages/c6/54/03a84a17451129b049eaacfcb5410c0f1f19285f2a0f48feb3dd00b336a1/finances-0.7.0-py3-none-any.whl",
       using: :nounzip
-  version "0.6.0"
-  sha256 "b91b4aa7fcb5553d41bfe72a46a87c81fe45e24e5c1814ec10f4bad1abd7fb2b"
+  version "0.7.0"
+  sha256 "b302ddd2550a84566faa384cfc6d840a163d7bc7835767e4a62df6226c2d99e7"
   license "MIT"
 
   livecheck do
