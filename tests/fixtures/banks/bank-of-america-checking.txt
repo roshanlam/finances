@@ -1,0 +1,36 @@
+# finances layout v1
+# bank: Bank of America
+# transactions: 6
+# Synthetic checking statement. All dates, names, references and amounts are invented.
+# Deposits and withdrawals are in separate tables, not chronological order.
+    Bank of America                                      www.bankofamerica.com
+
+    Your Advantage Plus Banking
+    for April 1, 2026 to April 30, 2026
+    Casey Example                                         Account number: 0000 0000 0123
+
+    Account summary
+    Beginning balance on April 1, 2026                                      $1,200.00
+    Deposits and other additions                                             2,150.25
+    ATM and debit card subtractions                                           -133.40
+    Other subtractions                                                      -1,000.00
+    Service fees                                                                 0.00
+    Ending balance on April 30, 2026                                        $2,216.85
+
+    Deposits and other additions
+    Date      Description                                                      Amount
+    04/05/26  EXAMPLE STUDIO DES:PAYROLL ID:000001                            2,100.00
+    04/22/26  Online Banking transfer from SAV 9876                              50.25
+    Total deposits and other additions                                      $2,150.25
+
+    ATM and debit card subtractions
+    Date      Description                                                      Amount
+    04/02/26  CHECKCARD 0401 SAMPLE GROCER                                       -33.40
+    04/16/26  BANK OF AMERICA ATM 04/16 WITHDRWL SAMPLE AVE                     -100.00
+    Total ATM and debit card subtractions                                      -$133.40
+
+    Other subtractions
+    Date      Description                                                      Amount
+    04/08/26  DEMO HOUSING DES:RENT ID:000002                                   -950.00
+    04/28/26  SAMPLE ELECTRIC DES:PAYMENT ID:000003                              -50.00
+    Total other subtractions                                                -$1,000.00

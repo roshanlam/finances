@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Fixed
+- Bank of America checking statements now include ATM, debit card and other
+  subtractions when reconciling withdrawals against the closing balance.
 - A Capital One payment printed as `- $640.00` no longer keeps the minus in
   the description. The row reads `CAPITAL ONE ONLINE PYMT` and the amount
   stays `-640.00`.

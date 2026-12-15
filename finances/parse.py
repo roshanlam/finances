@@ -206,7 +206,9 @@ SUMMARY_LABELS = [
 SUMMARY_LABELS = [(k, re.compile(r"\s*" + p, re.I)) for k, p in SUMMARY_LABELS]
 # A checking account prints a withdrawals breakdown instead of a purchases
 # total. Summed, it is the same quantity: everything that left the account.
-BANK_OUT = re.compile(r"\s*(?:atm & debit card withdrawals|electronic withdrawals"
+# Some checking summaries call both ATM and other withdrawals "subtractions".
+BANK_OUT = re.compile(r"\s*(?:atm (?:&|and) debit card (?:withdrawals|subtractions)"
+                      r"|other subtractions|electronic withdrawals"
                       r"|other withdrawals|checks paid|checks|(?:service\s+)?fees"
                       # Totals rather than a breakdown, as credit unions, Bank of
                       # America and UK banks print them.
