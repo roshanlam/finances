@@ -1,0 +1,25 @@
+# finances layout v1
+# bank: Wells Fargo
+# transactions: 5
+# Invented by hand. No real account numbers, merchants or amounts.
+#
+        Wells Fargo Active Cash Card                              Account ending in 0481
+        Billing Cycle                         05/01/2026 - 05/31/2026
+
+        Account Summary
+        Previous Balance                                  $185.10
+        Payments                                         -$185.10
+        Purchases                                         $102.85
+        Fees Charged                                        $0.00
+        Interest Charged                                    $0.00
+        New Balance                                       $102.85
+--- page ---
+        Transactions
+        Trans Date  Post Date  Reference Number   Description                             Amount
+        Payments and Credits
+        05/01       05/02      991006             PAYMENT THANK YOU                      -$185.10
+        Purchases
+        05/04       05/06      991007             PEBBLE TRAIL CAFE                        $12.75
+        05/09       05/10      991008             ALDER MARKET                             $43.10
+        05/17       05/18      991009             STARLING BOOKS                           $22.00
+        05/22       05/23      991010             KITE AND TWINE                           $25.00
