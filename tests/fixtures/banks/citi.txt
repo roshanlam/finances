@@ -1,0 +1,23 @@
+# finances layout v1
+# bank: Citi
+# transactions: 4
+# Synthetic card statement. All dates, merchants, amounts and identifiers are invented.
+#
+        Citi Cards                                              Account ending in 0326
+        Billing Period: 03/16/2026 - 04/15/2026
+        Account Summary
+        Previous balance                                       $425.00
+        Payments                                              -$425.00
+        Purchases                                              $185.64
+        Fees charged                                             $0.00
+        Interest charged                                         $0.00
+        New balance                                            $185.64
+--- page ---
+        Account activity
+        Sale Date   Post Date    Description                                                Amount
+        Payments, Credits and Adjustments
+        03/20       03/21        ONLINE PAYMENT THANK YOU                                  -$425.00
+        Standard Purchases
+        03/23       03/24        AUTUMN KETTLE CAFE                                          $18.25
+        03/31       04/01        NORTHERN QUILL BOOKS                                        $42.39
+        04/06       04/08        PAINTED LAKE LODGE                                         $125.00
