@@ -911,7 +911,10 @@ def parse_statement(path, password=None, amount_col="auto",
         desc_words = [w["text"] for w in ws[idx:monies[0][0]]]
         while desc_words and desc_words[-1] in ("-", "+"):
             desc_words.pop()
-        if "daily_cash" in page_headers[pi] and len(monies) > 1 and desc_words \
+        # Apple Card prints the reward rate ("2%") between the merchant and the
+        # Daily Cash figure. A page that continues the table may not repeat
+        # the heading, so the statement's headings count as well.
+        if "daily_cash" in (page_headers.get(pi) or headers) and len(monies) > 1 and desc_words \
                 and re.fullmatch(r"\d+(?:\.\d+)?%", desc_words[-1]):
             desc_words.pop()
         desc = " ".join(desc_words).strip()

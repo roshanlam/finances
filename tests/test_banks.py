@@ -103,6 +103,23 @@ class FixturesTest(unittest.TestCase):
         self.assertEqual(baked["SQ *CORNER BAKERY Portland OR"], 9.75)
         self.assertFalse(any(d.endswith(" +") or d == "+" for d in baked))
 
+    def test_daily_cash_is_not_the_amount_or_part_of_the_name(self):
+        """Apple Card prints "2%  $0.60  $30.00": a rate, a reward, the charge.
+
+        The reward was read as the purchase, and the rate stayed on the name.
+        """
+        path = os.path.join(FIXTURES, "apple-card.txt")
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        want = {"ACH DEPOSIT INTERNET TRANSFER": -64.00, "FERN AND PEPPER MARKET": 30.00,
+                "LAGOON BAKERY": 15.00, "QUARTZ HILL SUPPLY": 55.00}
+        self.assertEqual({t.description: t.amount for t in layout.check(text, path)["txns"]}, want)
+        # The table runs on to a page that does not repeat its heading.
+        row = "        06/18/2026     QUARTZ HILL SUPPLY"
+        self.assertIn(row, text)
+        later = text.replace(row, f"{layout.PAGE_BREAK}\n{row}", 1)
+        self.assertEqual({t.description: t.amount for t in layout.parse_layout(later, path)[0]}, want)
+
     def test_fixtures_are_named_after_their_bank(self):
         slugs = {b["name"]: b["slug"] for b in banks.load()}
         for path in LAYOUTS:
