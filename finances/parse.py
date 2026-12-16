@@ -152,6 +152,7 @@ FEE_OR_INTEREST = re.compile(
 
 # Column header keywords -> role
 HEADER_ROLES = [
+    ("daily_cash", r"^daily\s+cash$"),
     ("balance", r"^balance$|^bal$|^running\s*balance$|^closing\s*balance$"),
     ("credit",  r"^credit$|^credits$|^deposits?$|^deposit\s*\(cr\)$|^cr$|^payments?$|^money\s*in$"),
     ("debit",   r"^debit$|^debits$|^withdrawals?$|^withdrawal\s*\(dr\)$|^dr$|^charges?$|^money\s*out$"),
@@ -700,7 +701,8 @@ def column_model(rows, headers, amount_col="auto"):
         # No header row to go on: infer a balance column only when the lines
         # themselves look like a ledger — two amounts on most rows, the
         # rightmost present on nearly all of them.
-        if balance is None and len(centers) >= 2 and multi >= 0.6 \
+        # Apple Card prints rewards before the amount, not a running balance.
+        if balance is None and "daily_cash" not in headers and len(centers) >= 2 and multi >= 0.6 \
                 and coverage[-1] >= 0.85:
             balance = len(centers) - 1
 
@@ -908,6 +910,9 @@ def parse_statement(path, password=None, amount_col="auto",
         # in front of the amount, so it is not part of the merchant name.
         desc_words = [w["text"] for w in ws[idx:monies[0][0]]]
         while desc_words and desc_words[-1] in ("-", "+"):
+            desc_words.pop()
+        if "daily_cash" in page_headers[pi] and len(monies) > 1 and desc_words \
+                and re.fullmatch(r"\d+(?:\.\d+)?%", desc_words[-1]):
             desc_words.pop()
         desc = " ".join(desc_words).strip()
         if _is_blank_desc(desc):

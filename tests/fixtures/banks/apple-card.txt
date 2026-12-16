@@ -1,0 +1,21 @@
+# finances layout v1
+# bank: Apple Card
+# transactions: 4
+# Handwritten synthetic statement. Daily Cash is a reward, not a charge.
+#
+        Apple Card                                         Goldman Sachs Bank USA
+        Card Balance                                    Jun 1, 2026 - Jun 30, 2026
+        Previous Balance                                      $64.00
+        Payments                                             -$64.00
+        Purchases                                            $100.00
+        New Balance                                          $100.00
+--- page ---
+        Payments
+        Date           Description                                              Amount
+        06/02/2026     ACH DEPOSIT INTERNET TRANSFER                            -$64.00
+        Transactions
+        Date           Description                           Daily Cash         Amount
+        06/04/2026     FERN AND PEPPER MARKET                2%    $0.60         $30.00
+        06/11/2026     LAGOON BAKERY                         2%    $0.30         $15.00
+        06/18/2026     QUARTZ HILL SUPPLY                    2%    $1.10         $55.00
+        Total Daily Cash                                          $2.00
