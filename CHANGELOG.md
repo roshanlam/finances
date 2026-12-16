@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Fixed
+- Apple Card tables with Daily Cash and Amount columns now use the purchase
+  amount rather than the reward when reading transactions.
 - Bank of America checking statements now include ATM, debit card and other
   subtractions when reconciling withdrawals against the closing balance.
 - A Capital One payment printed as `- $640.00` no longer keeps the minus in
