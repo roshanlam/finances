@@ -223,6 +223,77 @@ class AverageTests(EngineTestCase):
         self.assertEqual(self.engine(txns=rows, name="noess.db").essential_monthly(), 0.0)
 
 
+class NeedsAndWantsTests(EngineTestCase):
+    """An average month in the words a person budgets in."""
+
+    def groups(self, eng):
+        return {g["key"]: g for g in eng.needs_and_wants()["groups"]}
+
+    def test_needs_and_wants_split_the_average_month(self):
+        # Needs: groceries, 200 and 300. Wants: dining 100 and 150, and the
+        # subscription twice. March is a stub and is left out.
+        nw = self.engine().needs_and_wants()
+        g = {x["key"]: x for x in nw["groups"]}
+        self.assertEqual(list(g), ["needs", "wants"])
+        self.assertAlmostEqual(g["needs"]["per_month"], 250.00, places=2)
+        self.assertAlmostEqual(g["wants"]["per_month"], 140.99, places=2)
+        self.assertEqual(nw["months"], 2)
+        self.assertEqual([c["category"] for c in g["wants"]["categories"]],
+                         ["Dining", "Subscriptions"])
+        self.assertAlmostEqual(g["wants"]["categories"][0]["per_month"], 125.00, places=2)
+
+    def test_the_groups_add_up_to_the_average_month(self):
+        eng = self.engine()
+        nw = eng.needs_and_wants()
+        self.assertAlmostEqual(sum(g["per_month"] for g in nw["groups"]),
+                               eng.monthly_average(), places=2)
+        self.assertAlmostEqual(nw["per_month"], MONTHLY_AVG, places=2)
+        self.assertAlmostEqual(sum(g["share"] for g in nw["groups"]), 100.0, places=6)
+
+    def test_what_is_left_is_income_minus_all_of_it(self):
+        nw = self.engine().needs_and_wants()
+        self.assertAlmostEqual(nw["left"], 3000.0 - MONTHLY_AVG, places=2)
+        self.assertAlmostEqual(self.groups(self.engine(name="e2.db"))["needs"]["of_income"],
+                               250.0 / 3000.0 * 100, places=6)
+
+    def test_without_income_nothing_is_measured_against_it(self):
+        rows = [txn(d, amt, desc, category=cat) for d, amt, desc, cat in SPEND_ROWS]
+        nw = self.engine(txns=rows, name="noinc2.db").needs_and_wants()
+        self.assertIsNone(nw["income"])
+        self.assertIsNone(nw["left"])
+        self.assertTrue(all(g["of_income"] is None for g in nw["groups"]))
+
+    def test_debt_fees_and_unknown_categories_are_neither_need_nor_want(self):
+        rows = [txn("2026-02-01", 900.0, "LANDLORD", category="Rent/Housing"),
+                txn("2026-02-10", 120.0, "STUDENT LOAN", category="Debt Payment"),
+                txn("2026-02-12", 30.0, "INTEREST CHARGE", category="Fees/Interest"),
+                txn("2026-02-20", 40.0, "MYSTERY", category="Uncategorized"),
+                txn("2026-02-28", 10.0, "POTTERY", category="Hobby I made up")]
+        g = self.groups(self.engine(txns=rows, name="rest.db"))
+        self.assertEqual(list(g), ["needs", "wants", "debt", "fees", "unsorted"])
+        self.assertEqual(g["wants"]["per_month"], 0.0)
+        self.assertEqual(g["wants"]["categories"], [])
+        self.assertAlmostEqual(g["debt"]["per_month"], 120.0, places=2)
+        self.assertAlmostEqual(g["fees"]["per_month"], 30.0, places=2)
+        self.assertAlmostEqual(g["unsorted"]["per_month"], 50.0, places=2)
+
+    def test_every_category_in_the_taxonomy_has_one_group(self):
+        from finances.categorizer import TAXONOMY
+        from finances.engine import SPEND_GROUPS, spend_group
+        keys = {k for k, _, _ in SPEND_GROUPS}
+        for cat, group in TAXONOMY.items():
+            if group != "non-spend":
+                self.assertIn(spend_group(cat), keys, cat)
+        self.assertEqual(spend_group("Rent/Housing"), "needs")
+        self.assertEqual(spend_group("Groceries"), "needs")
+        self.assertEqual(spend_group("Dining"), "wants")
+
+    def test_an_empty_store_is_all_zeroes(self):
+        nw = self.engine(txns=[], name="empty4.db").needs_and_wants()
+        self.assertEqual(nw["months"], 0)
+        self.assertEqual([g["per_month"] for g in nw["groups"]], [0.0, 0.0])
+
+
 class SurplusTests(EngineTestCase):
 
     def test_surplus_is_income_minus_average_spend(self):

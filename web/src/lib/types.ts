@@ -127,6 +127,30 @@ export interface CategoryRow {
   count: number
 }
 
+/** One side of the needs and wants split, with the categories inside it. */
+export interface SpendGroup {
+  key: "needs" | "wants" | "debt" | "fees" | "unsorted"
+  label: string
+  perMonth: number
+  /** Percent of the average month's spending. */
+  share: number
+  /** Percent of monthly income; null when no income was identified. */
+  ofIncome: number | null
+  /** Largest first. `share` is of this group. */
+  categories: { category: string; perMonth: number; share: number }[]
+}
+
+/** An average month as needs, wants and the rest. Complete months only. */
+export interface NeedsWants {
+  months: number
+  perMonth: number
+  income: number | null
+  /** Income minus all spending; null when income is unknown. */
+  left: number | null
+  /** Needs and wants are always present; the others only when they hold money. */
+  groups: SpendGroup[]
+}
+
 export interface MonthRow {
   month: string
   spend: number

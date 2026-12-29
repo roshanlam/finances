@@ -24,6 +24,7 @@ import { Link } from "react-router-dom"
 
 import { CategoryBars } from "@/components/charts/CategoryBars"
 import { MonthlyBars } from "@/components/charts/MonthlyBars"
+import { NeedsWants } from "@/components/charts/NeedsWants"
 import { NetWorth } from "@/components/charts/NetWorth"
 import { StatCard, StatGrid } from "@/components/easyui/StatCard"
 import { Stat } from "@/components/Stat"
@@ -76,6 +77,7 @@ export function Overview({
   // page needs is its own request, each with its own three states.
   const months = useApi(() => api.months(), [])
   const categories = useApi(() => api.categories(), [])
+  const needs = useApi(() => api.needs(), [])
   const recurring = useApi(() => api.recurring(), [])
   const payments = useApi(() => api.payments(), [])
   const networth = useApi(() => api.networth(), [])
@@ -130,6 +132,12 @@ export function Overview({
       )}
 
       {months.data && <LatestMonth months={months.data.months} />}
+
+      {needs.data && needs.data.perMonth > 0 && (
+        <section aria-label="Needs and wants">
+          <NeedsWants data={needs.data} />
+        </section>
+      )}
 
       {networth.data && networth.data.latest && <NetWorth data={networth.data} />}
 

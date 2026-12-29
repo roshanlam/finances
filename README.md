@@ -247,6 +247,11 @@ file checks out.
   your home Wi-Fi: scan the code, and a partner can look too. Nothing changes
   from the phone, and turning it off ends access. See
   [On your phone, like an app](#on-your-phone-like-an-app).
+- **Needs and wants.** The Overview splits an average month into what had to
+  be paid (rent, groceries, utilities, insurance) and what was chosen (eating
+  out, shopping, subscriptions), category by category, against your income and
+  what is left over. Debt payments, fees and uncategorized charges are listed
+  apart rather than counted as either.
 - **What if** — four calculators that start from your own statements instead of
   blank boxes: where your savings are in five years if nothing changes, how
   many months of essentials your cash covers, how long a card takes to pay off

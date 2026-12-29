@@ -30,13 +30,36 @@ from finances.utils import Recurring, detect_recurring, fmt_money, future_value,
 # The taxonomy lives in categorizer.py; fall back to the same literals the other
 # tools use so engine.py still imports on its own.
 try:
-    from finances.categorizer import DISCRETIONARY, ESSENTIAL, NON_SPEND, WASTE
+    from finances.categorizer import DISCRETIONARY, ESSENTIAL, NON_SPEND, TAXONOMY, WASTE
 except ImportError:                                          # pragma: no cover
     NON_SPEND = {"Payment", "Credits/Refunds", "Transfers/Cash", "Income"}
     ESSENTIAL = {"Rent/Housing", "Utilities", "Groceries", "Transport",
                  "Insurance", "Health"}
     DISCRETIONARY: set[str] = set()
     WASTE = {"Fees/Interest"}
+    TAXONOMY = {**{c: "non-spend" for c in NON_SPEND},
+                **{c: "essential" for c in ESSENTIAL},
+                **{c: "waste" for c in WASTE}, "Debt Payment": "debt"}
+
+# Spending in the words a person budgets in. Every category belongs to exactly
+# one of these, so the groups add up to the average month and nothing is
+# counted twice. A category the taxonomy does not know (one typed in by hand)
+# is "unsorted" rather than guessed at: calling a made-up category a want would
+# be a claim nobody made.
+SPEND_GROUPS = [
+    # key, label, taxonomy group
+    ("needs", "Needs", "essential"),
+    ("wants", "Wants", "discretionary"),
+    ("debt", "Debt payments", "debt"),
+    ("fees", "Fees and interest", "waste"),
+    ("unsorted", "Not sorted yet", None),
+]
+_GROUP_KEY = {g: k for k, _, g in SPEND_GROUPS if g}
+
+
+def spend_group(category: str) -> str:
+    """Which of ``SPEND_GROUPS`` a spending category belongs to."""
+    return _GROUP_KEY.get(TAXONOMY.get(category, ""), "unsorted")
 
 
 def load_transactions(source: str = DEFAULT_DB) -> list[Transaction]:
@@ -252,6 +275,40 @@ class Engine:
         total = sum(t.amount for t in self.spend()
                     if t.category in ESSENTIAL and t.date[:7] in complete)
         return total / len(complete)
+
+    def needs_and_wants(self) -> dict:
+        """An average month, split into needs, wants and what is neither.
+
+        Built on :meth:`by_category_monthly`, so it covers the complete months
+        only and its groups sum to :meth:`monthly_average` exactly. Needs and
+        wants are always present, even at zero, because "you spent nothing on
+        wants" is an answer; the other groups appear only when they hold money.
+        ``of_income`` is None when no income was found, never zero.
+        """
+        monthly = self.by_category_monthly()
+        income = self.income_average()
+        total = sum(monthly.values())
+        rows: dict[str, list[tuple[str, float]]] = {k: [] for k, _, _ in SPEND_GROUPS}
+        for cat, amt in monthly.items():
+            rows[spend_group(cat)].append((cat, amt))
+
+        groups = []
+        for key, label, _ in SPEND_GROUPS:
+            amount = sum(a for _, a in rows[key])
+            if not rows[key] and key not in ("needs", "wants"):
+                continue
+            groups.append({
+                "key": key, "label": label, "per_month": amount,
+                "share": amount / total * 100 if total else 0.0,
+                "of_income": amount / income * 100 if income else None,
+                "categories": [{"category": c, "per_month": a,
+                                "share": a / amount * 100 if amount else 0.0}
+                               for c, a in rows[key]],
+            })
+        return {"months": len(self.complete_months()) if monthly else 0,
+                "per_month": total, "income": income,
+                "left": None if income is None else income - total,
+                "groups": groups}
 
     def surplus(self, income_override: float | None = None) -> float | None:
         """What is left over each month. None when income is unknown."""

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+- Needs and wants on the Overview: an average month split into what had to be
+  paid (rent, groceries, utilities, insurance and the like) and what was
+  chosen (eating out, shopping, subscriptions), category by category, against
+  income and what is left over. Debt payments, fees and interest, and charges
+  with no category yet are listed apart, as neither. `/api/needs` returns the
+  same figures.
+
 ### Fixed
 - Apple Card tables with Daily Cash and Amount columns now use the purchase
   amount rather than the reward when reading transactions.

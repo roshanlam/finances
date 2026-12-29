@@ -18,6 +18,7 @@ import type {
   Goals,
   Merchant,
   MonthRow,
+  NeedsWants,
   DueDatesRead,
   Feed,
   NetWorth,
@@ -113,6 +114,9 @@ export const api = {
     get<TransactionPage>("/transactions", q as Record<string, unknown>),
 
   categories: () => get<{ categories: CategoryRow[] }>("/categories"),
+
+  /** An average month as needs, wants and the rest. */
+  needs: () => get<NeedsWants>("/needs"),
 
   months: () => get<{ months: MonthRow[] }>("/months"),
 

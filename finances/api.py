@@ -431,6 +431,27 @@ class Api:
                 for c, v in by_cat.items()
             ]}
 
+    def needs(self, q) -> dict:
+        """An average month as needs, wants and the rest, category by category."""
+        with self.engine() as eng:
+            nw = eng.needs_and_wants()
+            pct = lambda v: None if v is None else round(v, 1)   # noqa: E731
+            return {
+                "months": nw["months"],
+                "perMonth": round(nw["per_month"], 2),
+                "income": None if nw["income"] is None else round(nw["income"], 2),
+                "left": None if nw["left"] is None else round(nw["left"], 2),
+                "groups": [
+                    {"key": g["key"], "label": g["label"],
+                     "perMonth": round(g["per_month"], 2),
+                     "share": pct(g["share"]), "ofIncome": pct(g["of_income"]),
+                     "categories": [{"category": c["category"],
+                                     "perMonth": round(c["per_month"], 2),
+                                     "share": pct(c["share"])}
+                                    for c in g["categories"]]}
+                    for g in nw["groups"]],
+            }
+
     def months(self, q) -> dict:
         with self.engine() as eng:
             spend, income = eng.by_month(), eng.income_by_month()
@@ -946,6 +967,7 @@ class Handler(BaseHTTPRequestHandler):
                   "statements": self.api.statements,
                   "transactions": self.api.transactions,
                   "categories": self.api.categories, "months": self.api.months,
+                  "needs": self.api.needs,
                   "recurring": self.api.recurring, "merchants": self.api.merchants,
                   "anomalies": self.api.anomalies, "wrapped": self.api.wrapped,
                   "budgets": self.api.budgets, "goals": self.api.goals,

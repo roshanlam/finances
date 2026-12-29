@@ -34,7 +34,7 @@ from finances.database import FinanceDB                        # noqa: E402
 from finances.lineitems import items_by_txn                    # noqa: E402
 
 # The GET endpoints the dashboard calls with no arguments, or with the default ones.
-PLAIN = ["health", "summary", "statements", "categories", "months", "recurring", "anomalies",
+PLAIN = ["health", "summary", "statements", "categories", "needs", "months", "recurring", "anomalies",
          "wrapped", "budgets", "goals", "subscriptions/review", "payments", "networth",
          "sources", "feed", "clients"]
 

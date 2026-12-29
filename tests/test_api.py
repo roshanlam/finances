@@ -96,6 +96,31 @@ class GuardTest(support.TempDirMixin, unittest.TestCase):
         self.assertIsNone(res.getheader("Access-Control-Allow-Origin"))
 
 
+class NeedsTest(support.TempDirMixin, unittest.TestCase):
+    """An average month as needs and wants, in the shape the dashboard reads."""
+
+    def test_needs_and_wants_by_category(self):
+        path = self.tmp_path("n.db")
+        with FinanceDB(path) as db:
+            db.upsert_transactions([
+                support.txn("2026-02-01", 1200.0, "LANDLORD", category="Rent/Housing"),
+                support.txn("2026-02-08", 300.0, "MARKET", category="Groceries"),
+                support.txn("2026-02-27", 500.0, "SQ *CAFE", category="Dining"),
+                support.txn("2026-02-28", -4000.0, "PAYROLL", category="Income")])
+        r = api.Api(path).needs({})
+        needs, wants = r["groups"]
+        self.assertEqual((needs["key"], wants["key"]), ("needs", "wants"))
+        self.assertEqual(needs["perMonth"], 1500.0)
+        self.assertEqual([c["category"] for c in needs["categories"]],
+                         ["Rent/Housing", "Groceries"])
+        self.assertEqual(needs["categories"][0]["share"], 80.0)
+        self.assertEqual(wants["perMonth"], 500.0)
+        self.assertEqual(needs["share"], 75.0)
+        self.assertEqual(needs["ofIncome"], 37.5)
+        self.assertEqual((r["perMonth"], r["income"], r["left"], r["months"]),
+                         (2000.0, 4000.0, 2000.0, 1))
+
+
 class OriginalTest(GuardTest):
     """The file a statement was read from opens in the browser, and nothing else does."""
 
