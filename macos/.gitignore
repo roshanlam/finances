@@ -1,0 +1,6 @@
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/
+# the Python the app carries, assembled by build.sh
+runtime/

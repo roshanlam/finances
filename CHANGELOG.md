@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Desktop apps, so nobody has to open a terminal: a Mac app in `macos/`
+  (Swift, the dashboard in a window) and a Windows and Linux program in
+  `desktop/` (the same window, drawn by the system's web view on Windows and
+  by Qt on Linux). Each carries Python and the dashboard, starts it on this
+  computer only, keeps the store and statements in the user's own data folder,
+  and stops when the window closes. `.github/workflows/desktop.yml` builds all
+  three on a tag, starts each one, and has it read a made-up statement before
+  attaching it to the release. They are not signed with a publisher's
+  certificate yet.
 - Needs and wants on the Overview: an average month split into what had to be
   paid (rent, groceries, utilities, insurance and the like) and what was
   chosen (eating out, shopping, subscriptions), category by category, against

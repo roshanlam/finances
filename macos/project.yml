@@ -1,0 +1,43 @@
+# The Xcode project is generated from this file:  cd macos && xcodegen
+# Build the app with ./build.sh, which also assembles the Python it carries.
+name: Finances
+options:
+  bundleIdPrefix: dev.finances
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.7.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Finances:
+    type: application
+    platform: macOS
+    sources:
+      - path: Finances
+      # Python and the finances package, copied into the app as they are.
+      - path: runtime/python
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.finances.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Signed to run on this Mac. build.sh re-signs for distribution when
+        # given a Developer ID.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+    info:
+      path: Finances/Info.plist
+      properties:
+        CFBundleDisplayName: finances
+        LSApplicationCategoryType: public.app-category.finance
+        NSHumanReadableCopyright: MIT licence. Your statements stay on this Mac.
+        # The window talks only to the dashboard this app starts on this Mac.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true

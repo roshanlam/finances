@@ -101,6 +101,24 @@ uvx finances web --db demo.db --open
 docker compose --profile demo up demo        # then open http://localhost:8787
 ```
 
+## As an app, with no terminal
+
+There is a Mac app (`macos/`), and a Windows and a Linux program (`desktop/`).
+Each is the same dashboard in a window, with Python inside, so there is
+nothing to install first: open it, drop your statements on it, and close it
+when you are done. Your statements and the store stay in your own data folder
+(`~/Library/Application Support/finances`, `%APPDATA%\finances`,
+`~/.local/share/finances`).
+
+The release workflow builds all three and attaches them to each
+[release](https://github.com/roshanlam/finances/releases), starting with the
+one after 0.7.0. They are not signed with a publisher's certificate yet, so
+macOS and Windows ask before opening them the first time;
+[macos/README.md](https://github.com/roshanlam/finances/blob/main/macos/README.md)
+and
+[desktop/README.md](https://github.com/roshanlam/finances/blob/main/desktop/README.md)
+say what to click, and how to build them yourself.
+
 ## With your statements
 
 Install it once. It needs Python 3.12+ (uv fetches it for you if needed); the
