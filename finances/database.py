@@ -19,6 +19,7 @@ import csv
 import json
 import os
 import sqlite3
+import time
 from collections import defaultdict
 from contextlib import contextmanager
 
@@ -48,11 +49,29 @@ class FinanceDB:
         self.path = path
         self.conn = sqlite3.connect(path)
         self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA journal_mode=WAL")
+        self._retry_when_locked(lambda: self.conn.execute("PRAGMA journal_mode=WAL"))
         self.conn.execute("PRAGMA synchronous=NORMAL")
-        self._create_schema()
+        self._retry_when_locked(self._create_schema)
 
     # -- lifecycle -------------------------------------------------------
+    @staticmethod
+    def _retry_when_locked(step, seconds: float = 10.0):
+        """Run a set-up step again if another connection holds the file.
+
+        A brand-new store is opened by several requests at once the first time
+        the dashboard loads. Switching a new file to WAL needs it alone for a
+        moment, and SQLite reports "database is locked" at once there instead
+        of waiting, so the wait is done here.
+        """
+        deadline = time.monotonic() + seconds
+        while True:
+            try:
+                return step()
+            except sqlite3.OperationalError as e:
+                if "locked" not in str(e) or time.monotonic() > deadline:
+                    raise
+                time.sleep(0.02)
+
     def _create_schema(self):
         self.conn.executescript(f"""
             CREATE TABLE IF NOT EXISTS transactions (

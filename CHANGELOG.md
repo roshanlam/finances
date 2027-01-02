@@ -20,6 +20,9 @@
   same figures.
 
 ### Fixed
+- The first page of the dashboard on a brand-new store no longer fails some of
+  its requests with "database is locked": opening a new store waits for
+  another request that is creating it.
 - Apple Card tables with Daily Cash and Amount columns now use the purchase
   amount rather than the reward when reading transactions.
 - Bank of America checking statements now include ATM, debit card and other

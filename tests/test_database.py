@@ -69,6 +69,30 @@ class SchemaTests(DatabaseTestCase):
             self.assertEqual(db.count(), 1)
 
 
+class FirstOpenTests(DatabaseTestCase):
+    """A brand-new store, opened by several requests at once."""
+
+    def test_opening_a_new_store_from_many_threads_does_not_fail(self):
+        # The dashboard's first page asks for a dozen things at the same
+        # moment; on a new store each of them creates the file.
+        import threading
+        for i in range(15):
+            path, errors = self.tmp_path(f"new{i}.db"), []
+
+            def open_it():
+                try:
+                    FinanceDB(path).conn.close()
+                except Exception as e:                       # noqa: BLE001
+                    errors.append(repr(e))
+
+            threads = [threading.Thread(target=open_it) for _ in range(8)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+            self.assertEqual(errors, [])
+
+
 class TransactionRoundTripTests(DatabaseTestCase):
 
     def test_round_trip_preserves_every_field(self):
