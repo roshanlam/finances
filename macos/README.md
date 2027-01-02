@@ -52,6 +52,15 @@ xcrun stapler staple macos/build/Finances.app
 Signing with a Developer ID has not been tried yet; `Finances.entitlements` is
 a starting point for it.
 
+## The Mac App Store
+
+`APPSTORE=1 macos/build.sh` archives the app for the App Sandbox, which the
+store requires, and exports a signed package to `build/AppStore/export/`.
+`APPSTORE=upload` sends it to App Store Connect as well. Xcode does the
+signing, for the team named in `project.yml`. See
+[docs/app-store.md](https://github.com/roshanlam/finances/blob/main/docs/app-store.md)
+for the rest of the submission.
+
 ## How it is put together
 
 | File | What it does |

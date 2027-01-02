@@ -10,6 +10,7 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.7.0"
     CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: J48V44VU78
 targets:
   Finances:
     type: application
@@ -27,9 +28,19 @@ targets:
       path: Finances/Info.plist
       properties:
         CFBundleDisplayName: finances
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.finance
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        # An iPad app has to turn every way to be accepted, and to share the
+        # screen with another app.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UIAppFonts:
           - FrauncesSoft-Light.ttf
           - FrauncesSoft-Regular.ttf

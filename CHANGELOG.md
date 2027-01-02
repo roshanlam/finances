@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- Getting ready for the App Store (`docs/app-store.md`). The iOS app can be
+  tried with made-up data from its first screen, with no computer; it turns
+  every way on an iPad; and it has a privacy manifest. The Mac app has a
+  sandboxed build (`APPSTORE=1 macos/build.sh`), in which the Python inside
+  runs in the app's sandbox, and a privacy manifest.
 - Desktop apps, so nobody has to open a terminal: a Mac app in `macos/`
   (Swift, the dashboard in a window) and a Windows and Linux program in
   `desktop/` (the same window, drawn by the system's web view on Windows and

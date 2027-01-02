@@ -26,7 +26,7 @@ struct DashboardView: NSViewRepresentable {
         view.navigationDelegate = context.coordinator
         view.uiDelegate = context.coordinator
         view.allowsBackForwardNavigationGestures = true
-        view.setValue(false, forKey: "drawsBackground")      // no white flash before the page paints
+        view.underPageBackgroundColor = .clear
         controls.webView = view
         view.load(URLRequest(url: url))
         return view

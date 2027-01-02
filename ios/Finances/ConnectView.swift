@@ -83,6 +83,25 @@ struct ConnectView: View {
                 }
                 if let problem { Notice(text: problem) }
 
+                if !store.refused {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("No computer set up yet?").font(.label).foregroundStyle(Theme.ink2)
+                        Button {
+                            Task { await store.startDemo() }
+                        } label: {
+                            Label("Try it with made-up data", systemImage: "sparkles")
+                                .font(.fr(16, .semibold))
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .disabled(busy)
+                        Text("A year of invented statements, kept in this app. Nothing is fetched.")
+                            .font(.meta).foregroundStyle(Theme.ink3)
+                    }
+                    .card()
+                }
+
                 if store.refused {
                     Button("Forget this computer", role: .destructive) { store.disconnect() }
                         .font(.label)

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		11C214EE695220B8E1FDBD7B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D7384248326AF41A4390AFC /* Assets.xcassets */; };
+		3CE96075BC57C8760A8317CF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 06D4F4F52A9BC6D60ADDB3F7 /* PrivacyInfo.xcprivacy */; };
 		3E260106E45BB3694EABB0B8 /* python in Resources */ = {isa = PBXBuildFile; fileRef = 3C2110A0E9D48DE2B65B3329 /* python */; };
 		54FB8A20C5B488E25F33F16B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE90A0806C9BF918EB62CF0 /* DashboardView.swift */; };
 		B13F68F1EDAB924ED9D0BC35 /* FinancesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059A92FD3609B486C9FEB36D /* FinancesApp.swift */; };
@@ -17,6 +18,7 @@
 
 /* Begin PBXFileReference section */
 		059A92FD3609B486C9FEB36D /* FinancesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinancesApp.swift; sourceTree = "<group>"; };
+		06D4F4F52A9BC6D60ADDB3F7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2E42E9935434281DE2EB2D9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3C2110A0E9D48DE2B65B3329 /* python */ = {isa = PBXFileReference; lastKnownFileType = folder; name = python; path = runtime/python; sourceTree = SOURCE_ROOT; };
 		49E5C8E55E865CE1E132A3EC /* Server.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Server.swift; sourceTree = "<group>"; };
@@ -60,6 +62,7 @@
 				059A92FD3609B486C9FEB36D /* FinancesApp.swift */,
 				2E42E9935434281DE2EB2D9D /* Info.plist */,
 				CF4CED1BE18197770B085DC2 /* launcher.py */,
+				06D4F4F52A9BC6D60ADDB3F7 /* PrivacyInfo.xcprivacy */,
 				49E5C8E55E865CE1E132A3EC /* Server.swift */,
 			);
 			path = Finances;
@@ -74,6 +77,7 @@
 			buildPhases = (
 				F65D2DD8992D945FF13B3C1D /* Sources */,
 				FF33663BD32E7BFABDB1D9D6 /* Resources */,
+				E4F83273493F261CA46C84A1 /* Sign the Python inside */,
 			);
 			buildRules = (
 			);
@@ -96,6 +100,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					ED1ED98921577C5935043747 = {
+						DevelopmentTeam = J48V44VU78;
 						ProvisioningStyle = Manual;
 					};
 				};
@@ -125,12 +130,35 @@
 			buildActionMask = 2147483647;
 			files = (
 				11C214EE695220B8E1FDBD7B /* Assets.xcassets in Resources */,
+				3CE96075BC57C8760A8317CF /* PrivacyInfo.xcprivacy in Resources */,
 				D8F63775A7AF5C0F783C0A44 /* launcher.py in Resources */,
 				3E260106E45BB3694EABB0B8 /* python in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		E4F83273493F261CA46C84A1 /* Sign the Python inside */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Sign the Python inside";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "PY=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/python\"\n[ -d \"$PY\" ] || exit 0\nID=\"${EXPANDED_CODE_SIGN_IDENTITY:--}\"\nfind \"$PY\" -type f \\( -name '*.so' -o -name '*.dylib' \\) -exec codesign --force --sign \"$ID\" {} +\nif [ \"${FINANCES_APPSTORE:-}\" = \"YES\" ]; then\n  # In the store build the interpreter runs inside the app's sandbox.\n  codesign --force --sign \"$ID\" --entitlements \"$SRCROOT/AppStore-python.entitlements\" \"$PY/bin/python3.12\"\nelse\n  codesign --force --sign \"$ID\" \"$PY/bin/python3.12\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F65D2DD8992D945FF13B3C1D /* Sources */ = {
@@ -182,6 +210,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = J48V44VU78;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -221,12 +250,13 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = Finances/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.finances.mac;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.finances.app;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -241,12 +271,13 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = Finances/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.finances.mac;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.finances.app;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -287,6 +318,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = J48V44VU78;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

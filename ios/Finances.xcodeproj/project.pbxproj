@@ -7,26 +7,38 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		06C5DA5146A9A348D13ABCF1 /* transactions.json in Resources */ = {isa = PBXBuildFile; fileRef = 6D63097D68D3AA2682CCD97A /* transactions.json */; };
+		0B772BB675A2F326359C4623 /* months.json in Resources */ = {isa = PBXBuildFile; fileRef = DBC1D7DFA0E1D736341AC944 /* months.json */; };
 		0CB1E04D710CB247018FE240 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D8266864B1D043C90A6938 /* Theme.swift */; };
 		11C214EE695220B8E1FDBD7B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D7384248326AF41A4390AFC /* Assets.xcassets */; };
+		2018B2F0B7CDD1EF2ECBCA4F /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F72080D149987396B93BA4E /* Demo.swift */; };
 		293E3ED649695BAC49895EF6 /* FrauncesSoft-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C8075AE847F094CFDADDF7AE /* FrauncesSoft-Light.ttf */; };
+		3CE96075BC57C8760A8317CF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 06D4F4F52A9BC6D60ADDB3F7 /* PrivacyInfo.xcprivacy */; };
+		5BEE79F838B2F493AA331DCA /* categories.json in Resources */ = {isa = PBXBuildFile; fileRef = BA95A2E8F231DE10FB2FEA1F /* categories.json */; };
 		5F3C2C560B16A387932EDA88 /* FrauncesSoft-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E5742AF4EBFAD820F65377F6 /* FrauncesSoft-Medium.ttf */; };
 		7A1D8F541FFCDBAD256B6486 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF07CAFDBF488A248A16D29 /* ConnectView.swift */; };
 		856D088CC36AC4145C8BB2A4 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D07845292BA75B042718E5 /* OverviewView.swift */; };
 		8E126478D19E1E828314FFCC /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 245D019C0E43A17B1E3D177F /* Models.swift */; };
 		9676265CC6DBCFD53AFA0948 /* TransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B95E846AD05FC0E97542FF12 /* TransactionsView.swift */; };
 		9D56ACCB4E7CC295653D5657 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = F54D4F2BEF89607E30663916 /* OFL.txt */; };
+		A16EABCD89FBA04072ED1888 /* payments.json in Resources */ = {isa = PBXBuildFile; fileRef = 8016E6A17614B869C7F0489B /* payments.json */; };
 		B13F68F1EDAB924ED9D0BC35 /* FinancesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059A92FD3609B486C9FEB36D /* FinancesApp.swift */; };
 		B1F1248902A220F9038C3C33 /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6221B6A5868264B7ADBD8E9 /* WhatIfView.swift */; };
+		BAD5EED6F5D4AC69E44A0FC4 /* recurring.json in Resources */ = {isa = PBXBuildFile; fileRef = 64EDCB0AB99C22E29BF76D7F /* recurring.json */; };
 		BB694A04E8DF00F3AAD5828B /* FrauncesSoft-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2ABCB01CE0B02D0F4A22D561 /* FrauncesSoft-SemiBold.ttf */; };
+		C86467A2D46BB993D22FDDC0 /* networth.json in Resources */ = {isa = PBXBuildFile; fileRef = EA234A5BEB8478C7FE298BD3 /* networth.json */; };
 		C9820902E9DD4E3967DE94F7 /* WhatIf.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA09ADEAA81A823202FCD3A /* WhatIf.swift */; };
 		CE9A43A878F7BA27AA40537F /* SubscriptionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14854302CB8C4DEF4F6A90F /* SubscriptionsView.swift */; };
+		D150D7C045E97E124C4DC9DD /* statements.json in Resources */ = {isa = PBXBuildFile; fileRef = C60AF9DAEFD31B7F206711F1 /* statements.json */; };
+		EAD43ED8C4735A2EA05BD18B /* summary.json in Resources */ = {isa = PBXBuildFile; fileRef = 87DF9A83EDEE93CC3C4ECCCD /* summary.json */; };
 		F13605464A02025AB2C84777 /* FrauncesSoft-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9828C752A3D7778E21BEB9B2 /* FrauncesSoft-Regular.ttf */; };
 		F8ABA440E126BD463E0A4E51 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD5918F895CBF2B58BE05EF /* API.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		059A92FD3609B486C9FEB36D /* FinancesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinancesApp.swift; sourceTree = "<group>"; };
+		06D4F4F52A9BC6D60ADDB3F7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0F72080D149987396B93BA4E /* Demo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Demo.swift; sourceTree = "<group>"; };
 		245D019C0E43A17B1E3D177F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		2ABCB01CE0B02D0F4A22D561 /* FrauncesSoft-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FrauncesSoft-SemiBold.ttf"; sourceTree = "<group>"; };
 		2E42E9935434281DE2EB2D9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -34,19 +46,42 @@
 		45D8266864B1D043C90A6938 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		5BACC72A72D9FDCCE041AFEF /* Finances.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Finances.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5D7384248326AF41A4390AFC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		64EDCB0AB99C22E29BF76D7F /* recurring.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = recurring.json; sourceTree = "<group>"; };
+		6D63097D68D3AA2682CCD97A /* transactions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = transactions.json; sourceTree = "<group>"; };
+		8016E6A17614B869C7F0489B /* payments.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = payments.json; sourceTree = "<group>"; };
+		87DF9A83EDEE93CC3C4ECCCD /* summary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = summary.json; sourceTree = "<group>"; };
 		9828C752A3D7778E21BEB9B2 /* FrauncesSoft-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FrauncesSoft-Regular.ttf"; sourceTree = "<group>"; };
 		B6221B6A5868264B7ADBD8E9 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
 		B95E846AD05FC0E97542FF12 /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionsView.swift; sourceTree = "<group>"; };
+		BA95A2E8F231DE10FB2FEA1F /* categories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = categories.json; sourceTree = "<group>"; };
 		BCA09ADEAA81A823202FCD3A /* WhatIf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIf.swift; sourceTree = "<group>"; };
 		C14854302CB8C4DEF4F6A90F /* SubscriptionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionsView.swift; sourceTree = "<group>"; };
+		C60AF9DAEFD31B7F206711F1 /* statements.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = statements.json; sourceTree = "<group>"; };
 		C8075AE847F094CFDADDF7AE /* FrauncesSoft-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FrauncesSoft-Light.ttf"; sourceTree = "<group>"; };
+		DBC1D7DFA0E1D736341AC944 /* months.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = months.json; sourceTree = "<group>"; };
 		E5742AF4EBFAD820F65377F6 /* FrauncesSoft-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FrauncesSoft-Medium.ttf"; sourceTree = "<group>"; };
+		EA234A5BEB8478C7FE298BD3 /* networth.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = networth.json; sourceTree = "<group>"; };
 		EDF07CAFDBF488A248A16D29 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
 		F54D4F2BEF89607E30663916 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
 		FAD5918F895CBF2B58BE05EF /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		26AE96E4030288013EF824A0 /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				BA95A2E8F231DE10FB2FEA1F /* categories.json */,
+				DBC1D7DFA0E1D736341AC944 /* months.json */,
+				EA234A5BEB8478C7FE298BD3 /* networth.json */,
+				8016E6A17614B869C7F0489B /* payments.json */,
+				64EDCB0AB99C22E29BF76D7F /* recurring.json */,
+				C60AF9DAEFD31B7F206711F1 /* statements.json */,
+				87DF9A83EDEE93CC3C4ECCCD /* summary.json */,
+				6D63097D68D3AA2682CCD97A /* transactions.json */,
+			);
+			path = Demo;
+			sourceTree = "<group>";
+		};
 		468E73B80FF5CBC6539FD5D1 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -81,15 +116,18 @@
 				FAD5918F895CBF2B58BE05EF /* API.swift */,
 				5D7384248326AF41A4390AFC /* Assets.xcassets */,
 				EDF07CAFDBF488A248A16D29 /* ConnectView.swift */,
+				0F72080D149987396B93BA4E /* Demo.swift */,
 				059A92FD3609B486C9FEB36D /* FinancesApp.swift */,
 				2E42E9935434281DE2EB2D9D /* Info.plist */,
 				245D019C0E43A17B1E3D177F /* Models.swift */,
 				44D07845292BA75B042718E5 /* OverviewView.swift */,
+				06D4F4F52A9BC6D60ADDB3F7 /* PrivacyInfo.xcprivacy */,
 				C14854302CB8C4DEF4F6A90F /* SubscriptionsView.swift */,
 				45D8266864B1D043C90A6938 /* Theme.swift */,
 				B95E846AD05FC0E97542FF12 /* TransactionsView.swift */,
 				BCA09ADEAA81A823202FCD3A /* WhatIf.swift */,
 				B6221B6A5868264B7ADBD8E9 /* WhatIfView.swift */,
+				26AE96E4030288013EF824A0 /* Demo */,
 				949BA48C0BCAFD4D5570EBC8 /* Fonts */,
 			);
 			path = Finances;
@@ -126,6 +164,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					ED1ED98921577C5935043747 = {
+						DevelopmentTeam = J48V44VU78;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -160,6 +199,15 @@
 				F13605464A02025AB2C84777 /* FrauncesSoft-Regular.ttf in Resources */,
 				BB694A04E8DF00F3AAD5828B /* FrauncesSoft-SemiBold.ttf in Resources */,
 				9D56ACCB4E7CC295653D5657 /* OFL.txt in Resources */,
+				3CE96075BC57C8760A8317CF /* PrivacyInfo.xcprivacy in Resources */,
+				5BEE79F838B2F493AA331DCA /* categories.json in Resources */,
+				0B772BB675A2F326359C4623 /* months.json in Resources */,
+				C86467A2D46BB993D22FDDC0 /* networth.json in Resources */,
+				A16EABCD89FBA04072ED1888 /* payments.json in Resources */,
+				BAD5EED6F5D4AC69E44A0FC4 /* recurring.json in Resources */,
+				D150D7C045E97E124C4DC9DD /* statements.json in Resources */,
+				EAD43ED8C4735A2EA05BD18B /* summary.json in Resources */,
+				06C5DA5146A9A348D13ABCF1 /* transactions.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -172,6 +220,7 @@
 			files = (
 				F8ABA440E126BD463E0A4E51 /* API.swift in Sources */,
 				7A1D8F541FFCDBAD256B6486 /* ConnectView.swift in Sources */,
+				2018B2F0B7CDD1EF2ECBCA4F /* Demo.swift in Sources */,
 				B13F68F1EDAB924ED9D0BC35 /* FinancesApp.swift in Sources */,
 				8E126478D19E1E828314FFCC /* Models.swift in Sources */,
 				856D088CC36AC4145C8BB2A4 /* OverviewView.swift in Sources */,
@@ -222,6 +271,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = J48V44VU78;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -323,6 +373,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = J48V44VU78;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

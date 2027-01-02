@@ -32,7 +32,14 @@ struct Connection: Equatable {
         self.key = key
     }
 
-    var address: String { base.host.map { h in base.port.map { "\(h):\($0)" } ?? h } ?? "" }
+    var address: String {
+        isDemo ? "Made-up data, in this app" : base.host.map { h in base.port.map { "\(h):\($0)" } ?? h } ?? ""
+    }
+
+    /// The made-up data the app carries (see Demo.swift). Never saved: the
+    /// next launch starts at the first screen again.
+    static let demo = Connection(base: URL(string: "http://demo.invalid")!, key: "demo")
+    var isDemo: Bool { self == Self.demo }
 
     // MARK: saved
 
@@ -111,6 +118,7 @@ struct Client {
     }()
 
     func get<T: Decodable>(_ path: String, query: [String: String] = [:]) async throws -> T {
+        if connection.isDemo { return try Demo.answer(path, query: query) }
         var parts = URLComponents(url: connection.base.appendingPathComponent("api/" + path),
                                   resolvingAgainstBaseURL: false)!
         if !query.isEmpty {
@@ -173,6 +181,14 @@ final class Store {
         refused = false
         await load()
         return nil
+    }
+
+    /// Show the app on the made-up data it carries, with no computer.
+    func startDemo() async {
+        connection = .demo
+        refused = false
+        error = nil
+        await load()
     }
 
     func disconnect() {

@@ -61,6 +61,7 @@ struct RootView: View {
                 if let problem = await store.connect(link: args[i + 1]) { print("finances -link:", problem) }
                 return
             }
+            if args.contains("-demo") { await store.startDemo(); return }
             #endif
             await store.load()
         }
@@ -85,6 +86,9 @@ struct Screen<Content: View>: View {
                 if let error = store.error {
                     Notice(text: error)
                 }
+                if store.connection?.isDemo == true {
+                    DemoNotice()
+                }
                 content
             }
             .padding(.horizontal, 16)
@@ -94,6 +98,22 @@ struct Screen<Content: View>: View {
         .scrollIndicators(.hidden)
         .background(Mist())
         .refreshable { await store.load() }
+    }
+}
+
+/// Said on every screen while the made-up data is showing.
+struct DemoNotice: View {
+    @Environment(Store.self) private var store
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "sparkles").foregroundStyle(Theme.accentText)
+            Text("Made-up data. These are not your numbers.").font(.label).foregroundStyle(Theme.ink)
+            Spacer(minLength: 8)
+            Button("Leave") { store.disconnect() }.font(.label.weight(.semibold))
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 

@@ -11,6 +11,7 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.7.0"
     CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: J48V44VU78
 targets:
   Finances:
     type: application
@@ -23,7 +24,8 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.finances.mac
+        # The same as the iOS app: one App Store listing covers iPhone, iPad and Mac.
+        PRODUCT_BUNDLE_IDENTIFIER: dev.finances.app
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # Signed to run on this Mac. build.sh re-signs for distribution when
@@ -32,10 +34,30 @@ targets:
         CODE_SIGN_IDENTITY: "-"
         ENABLE_HARDENED_RUNTIME: NO
         ENABLE_APP_SANDBOX: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      # Xcode signs the app but not the programs inside its resources. This
+      # signs the Python the app carries with the same identity, before the
+      # app around it is sealed.
+      - name: Sign the Python inside
+        basedOnDependencyAnalysis: false
+        script: |
+          PY="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/python"
+          [ -d "$PY" ] || exit 0
+          ID="${EXPANDED_CODE_SIGN_IDENTITY:--}"
+          find "$PY" -type f \( -name '*.so' -o -name '*.dylib' \) -exec codesign --force --sign "$ID" {} +
+          if [ "${FINANCES_APPSTORE:-}" = "YES" ]; then
+            # In the store build the interpreter runs inside the app's sandbox.
+            codesign --force --sign "$ID" --entitlements "$SRCROOT/AppStore-python.entitlements" "$PY/bin/python3.12"
+          else
+            codesign --force --sign "$ID" "$PY/bin/python3.12"
+          fi
     info:
       path: Finances/Info.plist
       properties:
         CFBundleDisplayName: finances
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.finance
         NSHumanReadableCopyright: MIT licence. Your statements stay on this Mac.
         # The window talks only to the dashboard this app starts on this Mac.

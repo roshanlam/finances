@@ -18,6 +18,13 @@ def _stop_with_parent(parent: int) -> None:
 
 threading.Thread(target=_stop_with_parent, args=(os.getppid(),), daemon=True).start()
 
+# Python looks for extra file types in system files such as
+# /etc/apache2/mime.types. The App Sandbox refuses that read with an error
+# rather than "not found", so tell it there are none; its own table is enough.
+import mimetypes  # noqa: E402
+
+mimetypes.knownfiles = []
+
 from finances import api  # noqa: E402
 
 sys.argv = ["finances web", *sys.argv[1:]]
