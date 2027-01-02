@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.8.0] - 2027-01-01
+
 ### Added
 - **The phone view away from home, with nothing to install.** The computer
   encrypts a read-only copy and leaves it on a relay; the key is only in the

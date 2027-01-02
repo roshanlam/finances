@@ -1,7 +1,7 @@
 # The desktop apps: a Mac app, a Windows program and a Linux program, each the
 # dashboard in a window with Python inside, so there is nothing to install.
 #
-#   tag v0.7.0  ->  the three downloads, attached to that release
+#   tag v0.8.0  ->  the three downloads, attached to that release
 #   run by hand ->  the same three, kept as artifacts of the run
 #
 # Every build is started and has to read a made-up statement before it is
