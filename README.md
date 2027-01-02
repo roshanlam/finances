@@ -11,7 +11,7 @@ See where your money goes from the bank statements you already have, checked
 against their own printed totals, with no bank login and nothing leaving your
 machine.
 
-[![A 20-second tour of finances 0.7: what is left over each month, the new dashboard, What if, and the phone view](https://raw.githubusercontent.com/roshanlam/finances/main/docs/demo.gif)](https://github.com/roshanlam/finances/blob/main/docs/demo.mp4)
+[![A 20-second tour of finances 0.8: your numbers on your phone from anywhere, sealed on your computer so the relay in between can't read them, needs and wants by category, and the Mac app](https://raw.githubusercontent.com/roshanlam/finances/main/docs/demo.gif)](https://github.com/roshanlam/finances/blob/main/docs/demo.mp4)
 
 **[Open the live demo](https://finances-demo-five.vercel.app)** (made-up data, nothing to install), or run it yourself:
 
