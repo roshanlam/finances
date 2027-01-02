@@ -8,8 +8,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/roshanlam/finances/blob/main/LICENSE)
 
 See where your money goes from the bank statements you already have, checked
-against their own printed totals, with no bank login and nothing leaving your
-machine.
+against their own printed totals, with no bank login. Nothing leaves your
+machine unless you turn on a feature that needs to; [Privacy](#privacy) lists
+each one.
 
 [![A 20-second tour of finances 0.8: your numbers on your phone from anywhere, sealed on your computer so the relay in between can't read them, needs and wants by category, and the Mac app](https://raw.githubusercontent.com/roshanlam/finances/main/docs/demo.gif)](https://github.com/roshanlam/finances/blob/main/docs/demo.mp4)
 
@@ -111,8 +112,9 @@ when you are done. Your statements and the store stay in your own data folder
 `~/.local/share/finances`).
 
 The release workflow builds all three and attaches them to each
-[release](https://github.com/roshanlam/finances/releases), starting with the
-one after 0.7.0. They are not signed with a publisher's certificate yet, so
+[release](https://github.com/roshanlam/finances/releases) from 0.8.0 on; until
+that release is published, build them yourself as the READMEs below describe.
+They are not signed with a publisher's certificate yet, so
 macOS and Windows ask before opening them the first time;
 [macos/README.md](https://github.com/roshanlam/finances/blob/main/macos/README.md)
 and
@@ -262,8 +264,9 @@ file checks out.
   data > Your Orders) and each Amazon charge shows the items in it, matched to
   the cent. Any shop works with a `date,store,item,amount` CSV.
 - **On your phone.** The phone button in the header opens a read-only view on
-  your home Wi-Fi: scan the code, and a partner can look too. Nothing changes
-  from the phone, and turning it off ends access. See
+  your home Wi-Fi, or from anywhere through an encrypted copy: scan the code,
+  and a partner can look too. Nothing changes from the phone, and turning it
+  off ends access. See
   [On your phone, like an app](#on-your-phone-like-an-app).
 - **Needs and wants.** The Overview splits an average month into what had to
   be paid (rent, groceries, utilities, insurance) and what was chosen (eating
@@ -292,7 +295,8 @@ and signs out every phone. There are two ways to keep it on a phone:
   Xcode, pick your phone and run. Scan the code under the phone button; the
   key goes into the phone's Keychain. It shows the Overview, transactions with
   search, subscriptions and the What if calculators, read-only, in the same
-  look as the dashboard. It talks only to your computer, over your home Wi-Fi.
+  look as the dashboard. At home it talks only to your computer, over your
+  Wi-Fi; away from home it reads the encrypted copy described below.
   The project file is generated from `ios/project.yml` with `xcodegen`.
 - **The home screen, no install.** Open the link in the phone's browser and
   choose Add to Home Screen. It opens full-screen from its own icon.
@@ -318,9 +322,10 @@ names and counts, so it is safe to share. If a bank does not read right,
 `finances report-bank statement.pdf` writes its layout with everything personal
 scrambled, to attach to an issue.
 
-The server makes no outbound requests, binds to localhost, and refuses any
-request that does not come from a page on localhost — so another website open
-in the same browser cannot read your transactions from it.
+The dashboard binds to localhost and refuses any request that does not come
+from a page on localhost, so another website open in the same browser cannot
+read your transactions from it. It reaches out to the internet only for the
+features listed under [Privacy](#privacy), and only once you turn them on.
 
 Working on the code itself? See [Developing](#developing) below.
 
@@ -828,16 +833,57 @@ uv run python tests/run.py --check-golden    # exits 1 on drift
 
 # Privacy
 
-Your statements and the store never leave the machine. `PDFs/`, `*.db`, the
-generated dashboards and `anonymize_map.json` are all gitignored. The map file
-is what turns `MERCHANT_007` back into a real name — keep it, do not share it.
+Your statements, your database and everything worked out from them stay on
+your computer. There is no account to make, no analytics and no crash
+reporting, and nothing is sent anywhere by default: a fresh install makes no
+network request at all.
 
-`ask`, `enrich` and `parse --llm` talk only to a model server on localhost.
-Nothing else in the project makes a network request at all. `finances mcp`
-makes none either, but whatever assistant you connect to it sees the results
-of the tools it calls; see [Ask Claude](#ask-claude-or-any-ai-assistant-about-your-money). See
-[SECURITY.md](https://github.com/roshanlam/finances/blob/main/SECURITY.md) for how the dashboard is locked to your own machine
-and how to report a problem.
+Four features do send something, each only after you turn it on. This is
+everything they send:
+
+| You turn on | What leaves your computer | Where it goes | How to stop it |
+|---|---|---|---|
+| **Away from home** (phone button) | A read-only copy of your numbers, encrypted on your computer before it leaves | The project's relay on Cloudflare, or [your own](#on-your-phone-like-an-app) | Turn it off: the copy is deleted |
+| **Ask with Claude or OpenAI** (Ask page) | Your question, the recent turns of the conversation, and what the lookups return (totals, merchant names, amounts) | Anthropic or OpenAI, with your own key | Pick "Local model", the default |
+| **A live feed** (Statements page) | A request for your recent transactions and balances | SimpleFIN Bridge, which you sign up with and pay | `finances feed disconnect`, and unlink at SimpleFIN |
+| **`finances mcp`** with a cloud assistant | What each tool returns to it | The assistant's company (Anthropic, OpenAI, …) | Use an MCP client running a local model |
+
+**Away from home, in detail.** The key is made on your computer and travels
+only inside the link and the code you scan, in the part of a web address that
+browsers never send to a server. The relay gets a random ID, a fingerprint of
+the password that lets your computer replace the copy, and the encrypted copy
+(AES-256-GCM). It cannot open it, and neither can anyone who takes it from the
+relay. What the relay, and Cloudflare under it, can see: the IP addresses of
+your computer and your phone, when a copy is sent or read, and roughly how big
+it is. A copy is deleted when you turn Away from home off, and dropped by the
+relay after 90 days without a new one. Anyone who has the link or the code can
+read the copy, so share it only with people you would show your statements to.
+A phone's browser keeps the key so the icon reopens without scanning again;
+turning the view off makes that key useless.
+
+**The phone view at home** goes over your Wi-Fi in plain HTTP, locked by the
+key in its link. Someone else on the same network could see that traffic, so
+use it at home, not on public Wi-Fi.
+
+**Ask with a key.** The key stays in your browser, and is forgotten when the
+tab closes unless you tick "Remember keys on this device". Each question
+carries it to the local server, which hands it to the provider and never writes
+it down. What you send is covered by the provider's own terms. A local model
+(Ollama, LM Studio, llama.cpp or vLLM on your computer) keeps the whole
+conversation on your machine, and the Ask page's "Local model" option refuses
+addresses outside your own network. `ask`, `enrich` and `parse --llm` use a
+model server on your computer too, unless you point `--endpoint` somewhere
+else.
+
+**On disk.** `PDFs/`, `*.db`, the generated dashboards and `anonymize_map.json`
+are all gitignored, so they never end up in a commit. The map file is what
+turns `MERCHANT_007` back into a real name: keep it, and do not share it. The
+made-up data from `finances demo`, and the [live demo](https://finances-demo-five.vercel.app),
+contain no real statement.
+
+See [SECURITY.md](https://github.com/roshanlam/finances/blob/main/SECURITY.md)
+for how the dashboard is locked to your own machine and how to report a
+problem.
 
 # Not financial advice
 
