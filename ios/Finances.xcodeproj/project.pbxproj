@@ -25,6 +25,7 @@
 		B13F68F1EDAB924ED9D0BC35 /* FinancesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059A92FD3609B486C9FEB36D /* FinancesApp.swift */; };
 		B1F1248902A220F9038C3C33 /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6221B6A5868264B7ADBD8E9 /* WhatIfView.swift */; };
 		BAD5EED6F5D4AC69E44A0FC4 /* recurring.json in Resources */ = {isa = PBXBuildFile; fileRef = 64EDCB0AB99C22E29BF76D7F /* recurring.json */; };
+		BB32B00B6A92A7C32EAC4D64 /* Away.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D4E1440AF261E8A83A021A /* Away.swift */; };
 		BB694A04E8DF00F3AAD5828B /* FrauncesSoft-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2ABCB01CE0B02D0F4A22D561 /* FrauncesSoft-SemiBold.ttf */; };
 		C86467A2D46BB993D22FDDC0 /* networth.json in Resources */ = {isa = PBXBuildFile; fileRef = EA234A5BEB8478C7FE298BD3 /* networth.json */; };
 		C9820902E9DD4E3967DE94F7 /* WhatIf.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA09ADEAA81A823202FCD3A /* WhatIf.swift */; };
@@ -59,6 +60,7 @@
 		C60AF9DAEFD31B7F206711F1 /* statements.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = statements.json; sourceTree = "<group>"; };
 		C8075AE847F094CFDADDF7AE /* FrauncesSoft-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FrauncesSoft-Light.ttf"; sourceTree = "<group>"; };
 		DBC1D7DFA0E1D736341AC944 /* months.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = months.json; sourceTree = "<group>"; };
+		E2D4E1440AF261E8A83A021A /* Away.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Away.swift; sourceTree = "<group>"; };
 		E5742AF4EBFAD820F65377F6 /* FrauncesSoft-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "FrauncesSoft-Medium.ttf"; sourceTree = "<group>"; };
 		EA234A5BEB8478C7FE298BD3 /* networth.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = networth.json; sourceTree = "<group>"; };
 		EDF07CAFDBF488A248A16D29 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
@@ -115,6 +117,7 @@
 			children = (
 				FAD5918F895CBF2B58BE05EF /* API.swift */,
 				5D7384248326AF41A4390AFC /* Assets.xcassets */,
+				E2D4E1440AF261E8A83A021A /* Away.swift */,
 				EDF07CAFDBF488A248A16D29 /* ConnectView.swift */,
 				0F72080D149987396B93BA4E /* Demo.swift */,
 				059A92FD3609B486C9FEB36D /* FinancesApp.swift */,
@@ -219,6 +222,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F8ABA440E126BD463E0A4E51 /* API.swift in Sources */,
+				BB32B00B6A92A7C32EAC4D64 /* Away.swift in Sources */,
 				7A1D8F541FFCDBAD256B6486 /* ConnectView.swift in Sources */,
 				2018B2F0B7CDD1EF2ECBCA4F /* Demo.swift in Sources */,
 				B13F68F1EDAB924ED9D0BC35 /* FinancesApp.swift in Sources */,
@@ -269,7 +273,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = J48V44VU78;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -371,7 +375,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = J48V44VU78;
 				ENABLE_NS_ASSERTIONS = NO;

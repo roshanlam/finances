@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/misc"
 import { useTheme, type Theme } from "@/hooks/useApi"
 import { useReadOnly } from "@/hooks/useSession"
+import { awayAsOf } from "@/lib/away"
 import { DEMO } from "@/lib/demo"
 import { dateLabel } from "@/lib/format"
 import type { Summary } from "@/lib/types"
@@ -165,13 +166,27 @@ export function Shell({
                   </a>
                 ) : (
                   readOnly && (
-                    <span className="rounded-full bg-[var(--color-plane)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-ink-secondary)]">
-                      Read-only
+                    <span
+                      className="rounded-full bg-[var(--color-plane)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-ink-secondary)]"
+                      title={
+                        awayAsOf
+                          ? "A copy your computer sent. It is replaced when the numbers there change."
+                          : undefined
+                      }
+                    >
+                      {awayAsOf
+                        ? `Read-only, as of ${new Date(awayAsOf).toLocaleString(undefined, {
+                            month: "short",
+                            day: "numeric",
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })}`
+                        : "Read-only"}
                     </span>
                   )
                 )}
                 <div className="flex items-center gap-1 rounded-full bg-[var(--color-surface)] p-1 shadow-[var(--shadow-pill)]">
-                  {summary && summary.transactions > 0 && (
+                  {summary && summary.transactions > 0 && !awayAsOf && (
                     <Button variant="ghost" size="sm" asChild>
                       <a
                         href={DEMO ? `${import.meta.env.BASE_URL}demo-api/export.xlsx` : "/api/export.xlsx"}

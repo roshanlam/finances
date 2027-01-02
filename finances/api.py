@@ -81,7 +81,7 @@ import webbrowser
 from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from finances import chat, sources
+from finances import away, chat, sources
 from finances.database import DEFAULT_DB, FinanceDB
 from finances.engine import Engine, NON_SPEND
 from finances.utils import merchant_key
@@ -954,7 +954,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/session":
             return self._send_json({"readOnly": self.read_only})
         if path == "/api/phone":
-            return self._send_json(phone_status())
+            return self._send_json({**phone_status(), "away": away_status()})
         if path == "/api/export.xlsx":
             return self._send_workbook()
         if path == "/api/workpapers.xlsx":
@@ -1101,7 +1101,11 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(length)) if 0 < length <= 1024 else {}
             port = self.server.server_address[1]
-            out = phone_start(port, _phone["store"]) if body.get("on") else phone_stop()
+            if "away" in body:
+                out = away_start(_phone["store"]) if body["away"] else away_stop()
+                out = {**phone_status(), "away": out}
+            else:
+                out = phone_start(port, _phone["store"]) if body.get("on") else phone_stop()
         except (ValueError, OSError) as e:
             return self._send_json({"error": str(e)}, 400)
         return self._send_json(out)
@@ -1430,6 +1434,101 @@ def phone_stop(forget: bool = True) -> dict:
     return phone_status()
 
 
+# ----------------------------------------------------------------------
+# The phone view away from home: a sealed copy on a relay (see away.py)
+# ----------------------------------------------------------------------
+AWAY_EVERY = 60
+_away: dict = {"secret": "", "relay": "", "sent_at": "", "sent_mtime": 0.0, "error": ""}
+_away_lock = threading.Lock()
+
+
+def _store_mtime(store: str) -> float:
+    return max((os.path.getmtime(p) for p in (store, store + "-wal") if os.path.exists(p)),
+               default=0.0)
+
+
+def _away_setting(store: str, value=...):
+    if not store or not os.path.exists(store):
+        return {}
+    try:
+        with FinanceDB(store) as db:
+            if value is ...:
+                saved = db.get_setting(away.SETTING)
+                return saved if isinstance(saved, dict) and saved.get("secret") else {}
+            db.set_setting(away.SETTING, value)
+    except Exception:                                    # noqa: BLE001
+        pass
+    return {}
+
+
+def away_status() -> dict:
+    on = bool(_away["secret"])
+    return {"available": bool(away.relay_url() or _away["relay"]), "on": on,
+            "url": away.link(_away["relay"], _away["secret"]) if on else "",
+            "sentAt": _away["sent_at"], "error": _away["error"]}
+
+
+def _away_send(store: str) -> None:
+    import datetime as dt
+    before = _store_mtime(store)
+    try:
+        away.publish(store, _away["relay"], _away["secret"])
+    except (OSError, ValueError) as e:
+        _away["error"] = str(e)
+        raise
+    _away.update(sent_mtime=before, error="",
+                 sent_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+
+def away_start(store: str) -> dict:
+    """Seal a copy, send it, and keep the secret with the store."""
+    with _away_lock:
+        if not store or not os.path.exists(store):
+            raise ValueError("read a statement first: there is nothing to show yet")
+        saved = _away_setting(store)
+        relay = saved.get("relay") or away.relay_url()
+        if not relay:
+            raise ValueError("no relay is set (FINANCES_RELAY)")
+        _away.update(secret=saved.get("secret") or away.new_secret(), relay=relay)
+        try:
+            _away_send(store)
+        except (OSError, ValueError):
+            if not saved:
+                _away.update(secret="", relay="")
+            raise
+        _away_setting(store, {"secret": _away["secret"], "relay": relay})
+        return away_status()
+
+
+def away_stop() -> dict:
+    """Take the copy off the relay and forget the secret: the link is dead."""
+    with _away_lock:
+        if _away["secret"]:
+            try:
+                away.remove(_away["relay"], _away["secret"])
+            except OSError as e:
+                # Not forgotten, so turning it off can be tried again.
+                _away["error"] = f"could not take the copy down: {e}"
+                raise
+            _away_setting(_phone["store"], None)
+        _away.update(secret="", relay="", sent_at="", sent_mtime=0.0, error="")
+        return away_status()
+
+
+def _keep_away_fresh(store: str):
+    """Send a new copy whenever the store has changed, while the dashboard runs."""
+    import time
+    while True:
+        time.sleep(AWAY_EVERY)
+        with _away_lock:
+            if not _away["secret"] or _store_mtime(store) <= _away["sent_mtime"]:
+                continue
+            try:
+                _away_send(store)
+            except Exception:                            # noqa: BLE001
+                pass
+
+
 FEED_EVERY = 6 * 3600
 
 
@@ -1481,6 +1580,15 @@ def serve(db: str, port: int, open_browser: bool, host: str = "127.0.0.1",
                           else "on, read-only (the link is under the phone button)")
         except (ValueError, OSError) as e:
             phone_note = f"not started: {e}"
+
+    # The copy for phones away from home is brought up to date the same way.
+    if _away_setting(_phone["store"]):
+        try:
+            away_start(_phone["store"])
+        except (ValueError, OSError):
+            saved = _away_setting(_phone["store"])
+            _away.update(secret=saved["secret"], relay=saved["relay"])   # tried again later
+    threading.Thread(target=_keep_away_fresh, args=(_phone["store"],), daemon=True).start()
 
     built = os.path.isdir(WEB_DIST)
     print(f"finances api  {url}")

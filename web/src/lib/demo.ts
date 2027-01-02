@@ -23,11 +23,16 @@ function json(body: unknown, status = 200): Response {
   })
 }
 
-let all: Promise<{ transactions: Transaction[]; nonSpend: string[] }> | null = null
+type Everything = { transactions: Transaction[]; nonSpend: string[] }
+
+/** Where a snapshot's answers come from: a file name in, its JSON out, or undefined. */
+export type Source = (file: string) => Promise<unknown | undefined>
+
+let all: Promise<Everything> | null = null
 
 /** api.py's Api.transactions, over the whole snapshot. */
-async function transactions(q: URLSearchParams, real: typeof fetch): Promise<Response> {
-  all ??= real(`${SNAPSHOT}transactions.json`).then((r) => r.json())
+async function transactions(q: URLSearchParams, load: Source): Promise<Response> {
+  all ??= load("transactions") as Promise<Everything>
   const { transactions: every, nonSpend } = await all
   let rows = every
   const search = (q.get("search") ?? "").trim().toLowerCase()
@@ -70,8 +75,12 @@ async function transactions(q: URLSearchParams, real: typeof fetch): Promise<Res
   })
 }
 
-/** Route every /api request to the snapshot. Called once, before the app renders. */
-export function installDemo(): void {
+/**
+ * Route every /api request to a snapshot. Called once, before the app renders.
+ * The demo reads its snapshot from files beside the page; the phone view away
+ * from home (away.ts) reads one it has just decrypted.
+ */
+export function installSnapshot(load: Source, session: object, notHere: string): void {
   const real = window.fetch.bind(window)
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const href = input instanceof Request ? input.url : String(input)
@@ -80,22 +89,34 @@ export function installDemo(): void {
       return real(input, init)
 
     const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase()
-    if (method !== "GET") return json({ error: NOT_HERE }, 403)
+    if (method !== "GET") return json({ error: notHere }, 403)
 
     const name = url.pathname.slice(5).replace(/\/+$/, "")
     const q = url.searchParams
-    if (name === "session") return json({ readOnly: true, demo: true })
-    if (name === "transactions") return transactions(q, real)
+    if (name === "session") return json(session)
+    if (name === "transactions") return transactions(q, load)
 
     let file = name.replaceAll("/", "__")
     if (name === "recurring" && q.get("includeInterest") === "true") file += "__interest"
     if (name === "wrapped" && q.get("year")) file += `__${q.get("year")}`
-    const res = await real(`${SNAPSHOT}${file}.json`)
-    if (!res.ok) return json({ error: NOT_HERE }, 404)
+    const body = await load(file)
+    if (body === undefined) return json({ error: notHere }, 404)
     if (name === "merchants" && q.get("limit")) {
-      const body = (await res.json()) as { merchants: unknown[] }
-      return json({ merchants: body.merchants.slice(0, Number(q.get("limit"))) })
+      const { merchants } = body as { merchants: unknown[] }
+      return json({ merchants: merchants.slice(0, Number(q.get("limit"))) })
     }
-    return res
+    return json(body)
   }
+}
+
+export function installDemo(): void {
+  const real = window.fetch.bind(window)
+  installSnapshot(
+    async (file) => {
+      const res = await real(`${SNAPSHOT}${file}.json`)
+      return res.ok ? res.json() : undefined
+    },
+    { readOnly: true, demo: true },
+    NOT_HERE,
+  )
 }

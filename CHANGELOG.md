@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- **The phone view away from home, with nothing to install.** The computer
+  encrypts a read-only copy and leaves it on a relay; the key is only in the
+  code you scan, so the relay cannot read it. The iOS app and the phone's
+  browser both open it. `finances relay` runs a relay; `FINANCES_RELAY` names
+  the one to use.
 - Getting ready for the App Store (`docs/app-store.md`). The iOS app can be
   tried with made-up data from its first screen, with no computer; it turns
   every way on an iPad; and it has a privacy manifest. The Mac app has a

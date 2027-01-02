@@ -7,16 +7,23 @@ import Security
 /// Both come from the link behind the code on the computer's dashboard:
 /// `http://192.168.1.20:8787/?key=…`. The address is not a secret and lives in
 /// preferences; the key lives in the Keychain.
+///
+/// Away from home the link is `https://relay/#away=…` instead: the address is
+/// a relay holding a sealed copy, and the key is the secret that opens it
+/// (see Away.swift).
 struct Connection: Equatable {
     let base: URL
     let key: String
+    var away = false
 
     /// Read a scanned or pasted link. Nil when it is not a phone-view link.
     init?(link: String) {
         guard let parts = URLComponents(string: link.trimmingCharacters(in: .whitespacesAndNewlines)),
               let scheme = parts.scheme?.lowercased(), scheme == "http" || scheme == "https",
-              let host = parts.host, !host.isEmpty,
-              let key = parts.queryItems?.first(where: { $0.name == "key" })?.value, !key.isEmpty
+              let host = parts.host, !host.isEmpty else { return nil }
+        let secret = parts.fragment.flatMap { $0.hasPrefix("away=") ? String($0.dropFirst(5)) : nil }
+        guard let key = secret ?? parts.queryItems?.first(where: { $0.name == "key" })?.value,
+              !key.isEmpty, secret == nil || Away.valid(key)
         else { return nil }
         var base = URLComponents()
         base.scheme = scheme
@@ -25,15 +32,19 @@ struct Connection: Equatable {
         guard let url = base.url else { return nil }
         self.base = url
         self.key = key
+        self.away = secret != nil
     }
 
-    private init(base: URL, key: String) {
+    private init(base: URL, key: String, away: Bool = false) {
         self.base = base
         self.key = key
+        self.away = away
     }
 
     var address: String {
-        isDemo ? "Made-up data, in this app" : base.host.map { h in base.port.map { "\(h):\($0)" } ?? h } ?? ""
+        if isDemo { return "Made-up data, in this app" }
+        if away { return "A copy from your computer, away from home" }
+        return base.host.map { h in base.port.map { "\(h):\($0)" } ?? h } ?? ""
     }
 
     /// The made-up data the app carries (see Demo.swift). Never saved: the
@@ -44,21 +55,24 @@ struct Connection: Equatable {
     // MARK: saved
 
     private static let defaultsKey = "server"
+    private static let awayKey = "serverAway"
     private static let service = "dev.finances.app.phone-key"
 
     static func saved() -> Connection? {
         guard let s = UserDefaults.standard.string(forKey: defaultsKey), let base = URL(string: s),
               let key = Keychain.read(service: service) else { return nil }
-        return Connection(base: base, key: key)
+        return Connection(base: base, key: key, away: UserDefaults.standard.bool(forKey: awayKey))
     }
 
     func save() {
         UserDefaults.standard.set(base.absoluteString, forKey: Self.defaultsKey)
+        UserDefaults.standard.set(away, forKey: Self.awayKey)
         Keychain.write(key, service: Self.service)
     }
 
     static func forget() {
         UserDefaults.standard.removeObject(forKey: defaultsKey)
+        UserDefaults.standard.removeObject(forKey: awayKey)
         Keychain.delete(service: service)
     }
 }
@@ -119,6 +133,7 @@ struct Client {
 
     func get<T: Decodable>(_ path: String, query: [String: String] = [:]) async throws -> T {
         if connection.isDemo { return try Demo.answer(path, query: query) }
+        if connection.away { return try await Away.shared.answer(connection, path, query: query) }
         var parts = URLComponents(url: connection.base.appendingPathComponent("api/" + path),
                                   resolvingAgainstBaseURL: false)!
         if !query.isEmpty {
@@ -171,8 +186,11 @@ final class Store {
         guard let c = Connection(link: link) else {
             return "That is not a finances link. Scan the code under the phone button on your computer's dashboard."
         }
+        if c.away { await Away.shared.forget() }
         do {
             let _: Summary = try await Client(connection: c).get("summary")
+        } catch APIError.unreachable where c.away {
+            return "The copy could not be fetched. Check that this phone is online and try again."
         } catch {
             return error.localizedDescription
         }

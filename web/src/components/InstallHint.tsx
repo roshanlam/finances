@@ -1,3 +1,4 @@
+import { awayAsOf } from "@/lib/away"
 import { Share, SquarePlus, X } from "lucide-react"
 import * as React from "react"
 
@@ -55,7 +56,7 @@ export function InstallHint() {
               Open the browser menu, then <b className="font-semibold">Add to Home screen</b>.
             </>
           )}{" "}
-          It opens like an app, read-only, whenever this phone is on your home Wi-Fi.
+          It opens like an app, read-only, {awayAsOf ? "wherever you are" : "whenever this phone is on your home Wi-Fi"}.
         </p>
       </div>
       <button

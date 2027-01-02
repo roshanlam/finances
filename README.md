@@ -297,7 +297,18 @@ and signs out every phone. There are two ways to keep it on a phone:
 - **The home screen, no install.** Open the link in the phone's browser and
   choose Add to Home Screen. It opens full-screen from its own icon.
 
-Both need the phone on the same network as the computer. If the router changes
+**Away from home, with nothing to install.** Under the phone button, "Away
+from home" encrypts a read-only copy of your numbers on your computer and
+leaves it on a relay. The code you scan carries the key; the relay never sees
+it, so it holds only what it cannot read. The phone (the app or its browser)
+fetches the copy and opens it. A new copy goes out when your numbers change,
+while the dashboard is running, and the computer does not have to be on when
+you look. Turning it off deletes the copy and the link stops working. It uses the
+project's relay (`relay.finances-statements.workers.dev`, on Cloudflare) unless
+you name your own: `finances relay` runs one, and
+`FINANCES_RELAY=https://your-relay finances web` uses it.
+
+The home-network view needs the phone on the same network as the computer. If the router changes
 the computer's address, tick "Use this computer's name" under the phone button
 before scanning: the name stays the same.
 

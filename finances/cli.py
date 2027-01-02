@@ -85,6 +85,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "items":      ("lineitems", "the items behind Amazon (or any shop's) charges"),
     "client":     ("practice", "for bookkeepers: a store per client, intake, workpapers"),
     "web":        ("api", "serve the web dashboard on localhost"),
+    "relay":      ("relay", "hold sealed copies for the phone view, away from home"),
     "mcp":        ("mcp_server", "serve the store to AI assistants over MCP (read-only)"),
     "verify":     ("verify.cli", "check statements and exports, with an evidence report"),
     "reconcile":  ("verify.cli", "match bank, processor and ledger records; explain the rest"),

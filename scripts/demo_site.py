@@ -27,16 +27,9 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from finances import export                                   # noqa: E402
-from finances.api import Api, _json_default, _txn_dict         # noqa: E402
-from finances.categorizer import NON_SPEND                     # noqa: E402
+from finances import away, export                             # noqa: E402
+from finances.api import _json_default                         # noqa: E402
 from finances.database import FinanceDB                        # noqa: E402
-from finances.lineitems import items_by_txn                    # noqa: E402
-
-# The GET endpoints the dashboard calls with no arguments, or with the default ones.
-PLAIN = ["health", "summary", "statements", "categories", "needs", "months", "recurring", "anomalies",
-         "wrapped", "budgets", "goals", "subscriptions/review", "payments", "networth",
-         "sources", "feed", "clients"]
 
 VERCEL = {
     # Files are served first; any other path is a page of the app.
@@ -48,31 +41,12 @@ VERCEL = {
 
 
 def snapshot(db: str, out: str) -> int:
-    api = Api(db, os.path.join(os.path.dirname(db), "PDFs"))
     os.makedirs(out, exist_ok=True)
-
-    def write(name: str, payload) -> None:
-        with open(os.path.join(out, name.replace("/", "__") + ".json"), "w") as fh:
+    files = away.snapshot(db)          # the same answers a phone away from home gets
+    for name, payload in files.items():
+        with open(os.path.join(out, name + ".json"), "w") as fh:
             json.dump(payload, fh, default=_json_default, separators=(",", ":"))
-
-    for name in PLAIN:
-        write(name, getattr(api, {"subscriptions/review": "subscription_review",
-                                  "sources": "statement_sources"}.get(name, name))({}))
-    write("recurring__interest", api.recurring({"includeInterest": "true"}))
-    write("merchants", api.merchants({"limit": "500"}))
-    for year in api.wrapped({}).get("years") or []:
-        write(f"wrapped__{year}", api.wrapped({"year": str(year)}))
-
-    with api.engine() as eng:
-        items = items_by_txn(eng.db) if eng.db is not None else {}
-        rows = []
-        for t in eng.transactions:
-            d = _txn_dict(t)
-            found = items.get((t.date, t.description, round(t.amount, 2), t.account_last4, t.seq))
-            if found:
-                d["items"] = found
-            rows.append(d)
-    write("transactions", {"transactions": rows, "nonSpend": sorted(NON_SPEND)})
+    rows = files["transactions"]["transactions"]
 
     with FinanceDB(db) as store:
         txns = sorted(store.transactions(), key=lambda t: (t.date, t.source_file, t.seq))

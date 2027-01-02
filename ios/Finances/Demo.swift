@@ -16,7 +16,7 @@ enum Demo {
         return try decode(data)
     }
 
-    private static func decode<T: Decodable>(_ data: Data) throws -> T {
+    static func decode<T: Decodable>(_ data: Data) throws -> T {
         do { return try JSONDecoder().decode(T.self, from: data) } catch { throw APIError.unreadable }
     }
 
@@ -25,8 +25,14 @@ enum Demo {
         guard let url = Bundle.main.url(forResource: "transactions", withExtension: "json", subdirectory: "Demo")
                 ?? Bundle.main.url(forResource: "transactions", withExtension: "json"),
               let data = try? Data(contentsOf: url),
-              let all = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              var rows = all["transactions"] as? [[String: Any]] else { throw APIError.unreadable }
+              let all = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        else { throw APIError.unreadable }
+        return try transactions(q, in: all)
+    }
+
+    /// The same, over any copy of the whole list (the away view has its own).
+    static func transactions(_ q: [String: String], in all: [String: Any]) throws -> Data {
+        guard var rows = all["transactions"] as? [[String: Any]] else { throw APIError.unreadable }
         let nonSpend = Set(all["nonSpend"] as? [String] ?? [])
         let amount = { (t: [String: Any]) in (t["amount"] as? NSNumber)?.doubleValue ?? 0 }
         let text = { (t: [String: Any], k: String) in (t[k] as? String ?? "").lowercased() }
