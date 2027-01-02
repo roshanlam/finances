@@ -152,8 +152,13 @@ def _local_endpoint(url: str) -> str:
     if p.scheme not in ("http", "https") or not p.hostname:
         raise ChatError(f"not a server address: {url!r} (try http://localhost:11434/v1)")
     try:
-        ips = {ipaddress.ip_address(i[4][0].split("%")[0])
-               for i in socket.getaddrinfo(p.hostname, p.port or 80)}
+        try:
+            # An address is itself. Looking it up can come back rewritten on a
+            # phone carrier's network (NAT64), which made a home address look foreign.
+            ips = {ipaddress.ip_address(p.hostname)}
+        except ValueError:
+            ips = {ipaddress.ip_address(i[4][0].split("%")[0])
+                   for i in socket.getaddrinfo(p.hostname, p.port or 80)}
     except (socket.gaierror, ValueError):
         raise ChatError(f"cannot find {p.hostname} on this network") from None
     if not ips or not all(ip.is_loopback or ip.is_private or ip.is_link_local for ip in ips):

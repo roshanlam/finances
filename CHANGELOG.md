@@ -20,6 +20,8 @@
   same figures.
 
 ### Fixed
+- "Local model" under Ask no longer refuses a home address when the computer
+  is on a phone carrier's network.
 - The first page of the dashboard on a brand-new store no longer fails some of
   its requests with "database is locked": opening a new store waits for
   another request that is creating it.
