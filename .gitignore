@@ -3,6 +3,8 @@
 # ...except the made-up bank exports the importer tests read
 !tests/fixtures/**/*.csv
 !tests/fixtures/**/*.txt
+# ...and the licence that has to travel with the app's font
+!ios/Finances/Fonts/OFL.txt
 cleanedData
 PDFs
 # docker compose keeps the store and reports here
