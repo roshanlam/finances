@@ -1,2 +1,17 @@
 name = "Robinhood"
 investments = 'robinhood'
+
+[guide]
+url = "https://robinhood.com/us/en/support/articles/finding-your-reports-and-statements/"
+help = "https://robinhood.com/us/en/support/articles/how-to-access-your-tax-documents/"
+bulk = "Partly: an account activity report covers any start and end date as one CSV (not futures, crypto or spending activity); statements are one PDF each."
+steps = [
+    "Log in at robinhood.com or in the app and select Account",
+    "Open Reports and statements (in the app, under Menu)",
+    "Pick the account type, then the monthly or quarterly statement",
+    "Download the PDF, or generate a CSV under Reports",
+]
+exports = [
+    "PDF",
+    "CSV",
+]

@@ -1,2 +1,16 @@
 name = "Merrill"
 investments = 'merrill'
+
+[guide]
+url = "https://olui2.fs.ml.com/Records/Statements.aspx"
+help = "https://www.merrilledge.com/help-support"
+history = "up to 7 years"
+steps = [
+    "Log in at merrilledge.com or mymerrill.com",
+    "Open Statements & Documents under Accounts",
+    "Pick the account and statement period",
+    "Download the PDF",
+]
+exports = [
+    "PDF",
+]

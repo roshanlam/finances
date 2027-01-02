@@ -1,2 +1,18 @@
 name = "Interactive Brokers"
 investments = 'interactive brokers'
+
+[guide]
+url = "https://www.ibkrguides.com/orgportal/performanceandstatements/runstatement.htm"
+help = "https://www.ibkrguides.com/iphone/statements.htm"
+bulk = "Yes: an Activity Statement can cover a custom date range in one file."
+steps = [
+    "Log in to the Client Portal",
+    "Go to Performance & Reports, then Statements",
+    "Click Run next to Activity and pick the period, or Custom Date Range",
+    "Choose PDF or CSV and click Download",
+]
+exports = [
+    "PDF",
+    "CSV",
+    "HTML",
+]

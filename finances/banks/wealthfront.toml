@@ -1,2 +1,17 @@
 name = "Wealthfront"
 investments = 'wealthfront'
+
+[guide]
+url = "https://support.wealthfront.com/hc/en-us/articles/360037874851-Where-can-I-find-my-account-statements"
+help = "https://support.wealthfront.com/hc/en-us/articles/209353346-Can-I-export-my-Wealthfront-account-data-to-another-personal-finance-tool-like-Quicken"
+bulk = "Partly: the Quicken export covers a date range you pick as one QFX file (not for 529 accounts); statements are one PDF each."
+steps = [
+    "Log in at wealthfront.com",
+    "Click your name at the top right and select Documents",
+    "Pick the account and month",
+    "Download the PDF, or use Export to Quicken for a QFX file",
+]
+exports = [
+    "PDF",
+    "QFX",
+]

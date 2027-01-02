@@ -1,2 +1,17 @@
 name = "E*TRADE"
 investments = 'e\s?\*\s?trade'
+
+[guide]
+url = "https://us.etrade.com/etx/pxy/accountdocs#/documents"
+help = "https://us.etrade.com/knowledge/library/taxes/tax-checklist"
+history = "up to 7 years"
+bulk = "No: one PDF per statement period."
+steps = [
+    "Log in at etrade.com",
+    "Open the Accounts menu and choose Documents & Statements",
+    "Pick the account and statement period",
+    "Download the PDF",
+]
+exports = [
+    "PDF",
+]

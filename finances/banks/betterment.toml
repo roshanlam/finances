@@ -1,2 +1,16 @@
 name = "Betterment"
 investments = 'betterment'
+
+[guide]
+url = "https://www.betterment.com/help/find-account-statements"
+help = "https://www.betterment.com/help/view-or-download-tax-forms"
+bulk = "Partly: an account snapshot covers a timeframe you pick (not for 401(k) or Checking); monthly statements are one PDF each."
+steps = [
+    "Log in at betterment.com",
+    "Select Documents from the menu (in the app: Menu, then Statements and taxes)",
+    "Open Statements and pick the month",
+    "Download the PDF, or choose +Generate account snapshot for a custom timeframe",
+]
+exports = [
+    "PDF",
+]
